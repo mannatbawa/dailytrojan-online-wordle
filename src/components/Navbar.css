@@ -1,0 +1,44 @@
+.navbar {
+  font-family: "Inter", serif;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  justify-content: center;
+  height: 50px;
+}
+
+.navbar-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  font-family: "Source Serif Pro", serif;
+  /* font: "Inter", sans-serif; */
+  color: black;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 10;
+}
+
+.navbar-logo a {
+  display: flex; /* Add this */
+  justify-content: center; /* Add this */
+  align-items: center; /* Keep this */
+  color: black;
+  text-decoration: none; /* Add this to remove underline */
+}
+
+.navbar-logo img {
+  padding: 0;
+  height: 6vh;
+  align-items: center;
+}
+
+.navbar-logo a:hover {
+  color: #666;
+  filter: opacity(0.6);
+}
