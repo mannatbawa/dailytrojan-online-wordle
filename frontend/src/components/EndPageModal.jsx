@@ -51,7 +51,7 @@ const EndPageModal = ({ show, onClose, score }) => {
   const handleShare = () => {
     const message = `I got a ${score} on Daily Trojan's Weekly Quiz, can you beat me?\n${new Date().toLocaleDateString(
       "en-US"
-    )}\nhttps://dailytrojanquiz.vercel.app`;
+    )}\nhttps://dailytrojan-quiz.vercel.app`;
 
     try {
       navigator.clipboard.writeText(message);
