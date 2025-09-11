@@ -83,7 +83,7 @@ html {
 
 @media (max-width: 768px) {
   .game-start-page {
-    margin-top: 30%;
+    margin-top: 25%;
   }
   .game-start-page h1 {
     font-size: 3rem;
