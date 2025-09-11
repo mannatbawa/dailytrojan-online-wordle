@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import { supabase } from "../lib/supabase";
 import Navbar from "./Navbar";
 import EndPageModal from "./EndPageModal";
 import "./WeeklyQuiz.css";
-// Log environment variables
-console.log("Environment Variables:", import.meta.env);
 
 const WeeklyQuiz = () => {
   const [questions, setQuestions] = useState([]);
@@ -18,25 +16,32 @@ const WeeklyQuiz = () => {
     const fetchQuestions = async () => {
       try {
         setLoading(true);
-        const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
         // Calculate current week number based on a start date
-        const startDate = new Date("2025-04-04"); // Set this to when your first quiz started
-        const currentDate = new Date();
-        const diffTime = Math.abs(currentDate - startDate);
-        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-        const weekNumber = Math.floor(diffDays / 7) + 1;
+        // const startDate = new Date("2025-04-04"); // Set this to when your first quiz started
+        // const currentDate = new Date();
+        // const diffTime = Math.abs(currentDate - startDate);
+        // const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        // const weekNumber = Math.floor(diffDays / 7) + 1;
+        const weekNumber = 1;
 
         console.log(`Fetching questions for week ${weekNumber}`);
 
-        // Fetch questions for the calculated week
-        const response = await axios.get(`${apiUrl}/api/questions`, {
-          params: { week: weekNumber },
-        });
+        // Fetch questions for the calculated week using Supabase
+        const { data: fetchedQuestions, error } = await supabase
+          .from("questions")
+          .select("*")
+          .eq("week", weekNumber)
+          .order("id");
 
-        const fetchedQuestions = response.data || [];
-        setQuestions(fetchedQuestions);
-        setProgress(new Array(fetchedQuestions.length).fill(null));
+        if (error) {
+          console.error("Error fetching questions:", error);
+          return;
+        }
+
+        const questions = fetchedQuestions || [];
+        setQuestions(questions);
+        setProgress(new Array(questions.length).fill(null));
       } catch (err) {
         console.error("Error fetching questions:", err);
       } finally {
@@ -47,7 +52,7 @@ const WeeklyQuiz = () => {
     fetchQuestions();
   }, []);
 
-  const handleAnswerSelection = (answer) => {
+  const handleAnswerSelection = async (answer) => {
     setSelectedAnswer(answer);
 
     const isCorrect =

@@ -1,20 +1,17 @@
-/* Import Abhaya Libre font - add this at the top of the file */
 @import url("https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap");
 
-/* body,
+body,
 html {
   height: 100vh;
   width: 100vw;
-} */
+}
 
 .quiz-container-wrapper {
   display: flex;
   flex-direction: column;
   margin-top: 100px;
   align-items: center;
-  height: 100vh; /* Full viewport height */
-  /* padding-bottom: 100px; */
 }
 
 .quiz-container {
@@ -103,6 +100,11 @@ html {
   color: white;
   cursor: auto;
 }
+.option-button button.correct,
+.option-button button.incorrect {
+  transition: none !important;
+  /* This prevents the color transition lag */
+}
 
 .next-button {
   margin-top: 20px;
@@ -188,4 +190,37 @@ html {
   background-color: currentColor;
   margin-bottom: 5px;
   border: 2px solid transparent; /* Default border */
+}
+
+/* Only apply on smaller screens */
+@media (max-width: 768px) {
+  body,
+  html {
+    height: 100vh;
+    width: 100vw;
+  }
+  .progress-steps {
+    transform: scale(0.6); /* Make smaller on mobile */
+    margin: 5px 0; /* Move up closer to quiz */
+  }
+
+  .step-container-wrapper {
+    margin-top: 10px; /* Move the whole progress section up */
+  }
+
+  .quiz-container-wrapper {
+    width: 100%;
+    height: 100vh;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden; /* Allow scrolling if needed */
+  }
+
+  .question-text {
+    font-family: "Abhaya Libre", serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 200; /* ExtraBold weight */
+    text-align: left;
+  }
 }
