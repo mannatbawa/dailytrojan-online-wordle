@@ -197,7 +197,7 @@ html {
 
 @media (max-width: 768px) {
   .quiz-container-wrapper {
-    margin-top: 35%;
+    margin-top: 30%;
   }
   .question-header {
     font-size: 30px;
