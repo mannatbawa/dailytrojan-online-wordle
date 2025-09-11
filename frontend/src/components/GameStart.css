@@ -20,7 +20,7 @@ html {
   text-align: center;
   font-family: "Inter", serif;
   overflow: hidden;
-  margin-top: 15%;
+  margin-top: 10%;
 }
 
 .game-start-page h1 {
@@ -83,7 +83,7 @@ html {
 
 @media (max-width: 768px) {
   .game-start-page {
-    margin-top: 45%;
+    margin-top: 35%;
   }
   .game-start-page h1 {
     font-size: 3rem;
