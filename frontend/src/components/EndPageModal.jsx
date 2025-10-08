@@ -3,7 +3,15 @@ import ReactDOM from "react-dom";
 import "./EndPageModal.css"; // Make sure this file is in the same directory
 
 // Simplified, guaranteed-to-work modal
-const EndPageModal = ({ show, onClose, score }) => {
+const EndPageModal = ({
+  show,
+  onClose,
+  score,
+  gameType = "quiz",
+  targetWord,
+  gameStatus,
+  guesses = [],
+}) => {
   const [stats, setStats] = useState({ totalPlayed: 0, weeklyStreak: 0 });
   const [showCopiedMessage, setShowCopiedMessage] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -19,13 +27,14 @@ const EndPageModal = ({ show, onClose, score }) => {
     if (show && mounted) {
       try {
         const today = new Date().toLocaleDateString("en-US");
-        let history =
-          JSON.parse(localStorage.getItem("weekly-quiz-history")) || [];
+        const storageKey =
+          gameType === "wordle" ? "wordle-history" : "weekly-quiz-history";
+        let history = JSON.parse(localStorage.getItem(storageKey)) || [];
 
-        // Add today's quiz if it's not already there
+        // Add today's game if it's not already there
         if (!history.find((entry) => entry.date === today)) {
-          history.push({ date: today });
-          localStorage.setItem("weekly-quiz-history", JSON.stringify(history));
+          history.push({ date: today, score: score, status: gameStatus });
+          localStorage.setItem(storageKey, JSON.stringify(history));
         }
 
         // Simple streak calculation
@@ -46,12 +55,44 @@ const EndPageModal = ({ show, onClose, score }) => {
         setStats({ totalPlayed: 1, weeklyStreak: 1 });
       }
     }
-  }, [show, mounted]);
+  }, [show, mounted, gameType, score, gameStatus]);
+
+  const generateWordlePattern = () => {
+    if (gameType !== "wordle" || !guesses.length) return "";
+
+    const pattern = guesses
+      .map((guess) => {
+        return guess
+          .split("")
+          .map((letter, index) => {
+            if (letter === targetWord[index]) {
+              return "🟩"; // Green - correct letter in correct position
+            } else if (targetWord.includes(letter)) {
+              return "🟨"; // Yellow - correct letter in wrong position
+            } else {
+              return "⬜"; // Gray - letter not in word
+            }
+          })
+          .join("");
+      })
+      .join("\n");
+
+    return pattern;
+  };
 
   const handleShare = () => {
-    const message = `I got a ${score} on Daily Trojan's Weekly Quiz, can you beat me?\n${new Date().toLocaleDateString(
-      "en-US"
-    )}\nhttps://dailytrojan-quiz.vercel.app`;
+    let message;
+    if (gameType === "wordle") {
+      const status = gameStatus === "won" ? "solved" : "failed to solve";
+      const pattern = generateWordlePattern();
+      message = `Daily Trojan Wordle ${score}\n\n${pattern}\n\n${new Date().toLocaleDateString(
+        "en-US"
+      )}\nhttps://dailytrojan-wordle.vercel.app`;
+    } else {
+      message = `I got a ${score} on Daily Trojan's Weekly Quiz, can you beat me?\n${new Date().toLocaleDateString(
+        "en-US"
+      )}\nhttps://dailytrojan-quiz.vercel.app`;
+    }
 
     try {
       navigator.clipboard.writeText(message);
@@ -139,12 +180,25 @@ const EndPageModal = ({ show, onClose, score }) => {
 
         <div style={{ marginTop: "20px", textAlign: "center" }}>
           <img
-            src="/assets/quiz.svg"
+            src={
+              gameType === "wordle" ? "/assets/wordle.svg" : "/assets/quiz.svg"
+            }
             alt="logo"
             style={{ width: "100px", height: "auto" }}
           />
         </div>
-        <h2 style={{ fontStyle: "italic" }}>weekly quiz complete!</h2>
+        <h2 style={{ fontStyle: "italic" }}>
+          {gameType === "wordle"
+            ? gameStatus === "won"
+              ? "wordle solved!"
+              : "wordle failed!"
+            : "weekly quiz complete!"}
+        </h2>
+        {gameType === "wordle" && gameStatus === "lost" && (
+          <p style={{ marginTop: "10px", color: "#666" }}>
+            The word was: <strong>{targetWord}</strong>
+          </p>
+        )}
 
         <div
           style={{
@@ -169,7 +223,7 @@ const EndPageModal = ({ show, onClose, score }) => {
             <strong style={{ display: "block", fontSize: "24px" }}>
               {score}
             </strong>
-            <p>Your Score</p>
+            <p>{gameType === "wordle" ? "Guesses Used" : "Your Score"}</p>
           </div>
         </div>
 

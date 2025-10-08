@@ -4,12 +4,12 @@ import "./GameStart.css";
 import { Link } from "react-router-dom";
 
 const gameData = {
-  // Wordle: {
-  //   title: "Wordle",
-  //   description:
-  //     "Can you guess this USC-themed word? 6 strikes and you're out!",
-  //   image: "./assets/wordle.svg",
-  // },
+  Wordle: {
+    title: "Wordle",
+    description:
+      "Can you guess this USC-themed word? 6 strikes and you're out!",
+    image: "./assets/wordle.svg",
+  },
   // Connections: {
   //   title: "Connections",
   //   description: "Group USC-related words together that share a common theme.",
